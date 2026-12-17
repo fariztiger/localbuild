@@ -6,6 +6,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: localdoc/package-lock.json
       - run: npm ci && npm run build
+        working-directory: localdoc
       - run: npx --yes @lhci/cli@0.14.x autorun
+        working-directory: localdoc

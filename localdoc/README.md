@@ -56,7 +56,7 @@ Key design rules
 
 ## Deploy
 * **Vercel**: set the project root directory to `localdoc` when deploying this repository; use the Astro preset, build command `npm run build`, and output directory `dist`. No secrets or backend environment variables are required. `SITE_URL` is optional; on Vercel the build uses its production hostname for canonical URLs and the sitemap.
-* **Cloudflare Pages**: build command `npm run build`, output `dist`, env `SITE_URL=https://your-domain`. `public/_headers` is picked up automatically (long cache for hashed assets). Or use `.github/workflows/deploy.yml` (needs `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` secrets and `CF_PAGES_PROJECT`, `SITE_URL` variables).
+* **Cloudflare Pages**: build command `npm run build`, output `dist`, env `SITE_URL=https://your-domain`. `public/_headers` is picked up automatically (long cache for hashed assets). For manual deploys, run `npx wrangler pages deploy dist --project-name=YOUR_PROJECT` after building.
 * Netlify/GitHub Pages: publish `dist/` (copy `_headers` rules to the host's format if wanted). Serve over HTTPS (needed for the service worker).
 
 ## Decisions & deviations from the plan (please review)
