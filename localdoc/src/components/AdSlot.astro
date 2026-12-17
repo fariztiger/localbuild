@@ -1,0 +1,11 @@
+---
+// Placeholder only: reserves a fixed-size box (no layout shift) when ads are enabled. No ad network is wired.
+import { ADS_ENABLED } from '../config';
+interface Props { slot: string; size?: 'banner' | 'rect' }
+const { slot, size = 'banner' } = Astro.props;
+---
+{ADS_ENABLED && (
+  <aside aria-label="Advertisement" data-ad-slot={slot} class:list={['my-8 flex items-center justify-center rounded-lg border border-dashed border-slate-300 text-xs text-slate-400 dark:border-slate-700', size === 'banner' ? 'min-h-[100px]' : 'min-h-[250px]']}>
+    Ad
+  </aside>
+)}

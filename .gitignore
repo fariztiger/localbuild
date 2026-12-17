@@ -1,0 +1,13 @@
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+playwright-report/
+playwright/.cache/
+
+# Local tooling state
+.vercel/
+.env
+.env.*
+!.env.example
+.DS_Store

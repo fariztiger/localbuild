@@ -1,0 +1,23 @@
+---
+import { strings, LANGS, LANG_LABEL, type Lang } from '../i18n';
+import { SITE_NAME } from '../config';
+interface Props { lang: Lang; alternates: Record<Lang, string> }
+const { lang, alternates } = Astro.props;
+const s = strings(lang);
+const other = LANGS.find((l) => l !== lang)!;
+---
+<header class="border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+    <a href={`/${lang}/`} class="flex items-center gap-2 text-lg font-bold">
+      <img src="/favicon.svg" alt="" width="28" height="28" />
+      <span>{SITE_NAME}</span>
+    </a>
+    <nav aria-label="Main" class="flex items-center gap-1 text-sm">
+      <a href={`/${lang}/#tools`} class="whitespace-nowrap rounded-md px-2 py-2 hover:bg-slate-100 sm:px-3 dark:hover:bg-slate-800">{s.nav.tools}</a>
+      <a href={alternates[other]} hreflang={other} lang={other} class="whitespace-nowrap rounded-md px-2 py-2 sm:px-3 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label={`${s.nav.language}: ${LANG_LABEL[other]}`}>{LANG_LABEL[other]}</a>
+      <button id="theme-toggle" type="button" aria-label={s.nav.theme} title={s.nav.theme} class="rounded-md px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,24 @@
+---
+const en = new URL('/en/', Astro.site).toString();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LocalDoc – private PDF &amp; image tools</title>
+    <meta name="description" content="Free PDF tools that run 100% in your browser." />
+    <link rel="canonical" href={en} />
+    <link rel="alternate" hreflang="en" href={en} />
+    <link rel="alternate" hreflang="ms" href={new URL('/ms/', Astro.site).toString()} />
+    <link rel="alternate" hreflang="x-default" href={en} />
+    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
+    <script is:inline>
+      var l = (navigator.language || 'en').toLowerCase();
+      location.replace(l.slice(0, 2) === 'ms' ? '/ms/' : '/en/');
+    </script>
+  </head>
+  <body>
+    <p><a href="/en/">English</a> · <a href="/ms/">Bahasa Melayu</a></p>
+  </body>
+</html>
