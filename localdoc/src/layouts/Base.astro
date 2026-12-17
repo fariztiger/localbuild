@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { strings, HTML_LANG, LANGS, type Lang } from '../i18n';
+import { ANALYTICS_DOMAIN, ANALYTICS_SRC, PRO_ENABLED, SITE_NAME } from '../config';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** path of this page, e.g. /en/merge-pdf/ */
+  path: string;
+  /** same page in every language */
+  alternates: Record<Lang, string>;
+  keywords?: string[];
+  jsonLd?: object[];
+  noindex?: boolean;
+}
+const { lang, title, description, path, alternates, keywords = [], jsonLd = [], noindex = false } = Astro.props;
+const s = strings(lang);
+const site = Astro.site!;
+const abs = (p: string) => new URL(p, site).toString();
+const ogImage = abs('/og/default.png');
+---
+<!doctype html>
+<html lang={HTML_LANG[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={abs(path)} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(alternates[l])} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(alternates.en)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#4f46e5" />
+    {import.meta.env.PROD && <link rel="manifest" href="/manifest.webmanifest" />}
+    {import.meta.env.PROD && <script is:inline src="/registerSW.js" defer></script>}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+    <script is:inline>
+      (function () { try { var t = localStorage.getItem('theme'); var d = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; document.documentElement.classList.toggle('dark', d); } catch (e) {} })();
+    </script>
+    {ANALYTICS_DOMAIN && <script defer data-domain={ANALYTICS_DOMAIN} src={ANALYTICS_SRC}></script>}
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-slate-900">{s.site.skip}</a>
+    <Header lang={lang} alternates={alternates} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <footer class="mt-16 border-t border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-slate-800">
+      <p>🔒 {s.site.footer}</p>
+      <p class="mt-2">© {new Date().getFullYear()} {SITE_NAME}{PRO_ENABLED && <> · <a class="underline" href={`/${lang}/support/`}>{s.nav.support}</a></>}</p>
+    </footer>
+    <script>
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+      });
+    </script>
+  </body>
+</html>
